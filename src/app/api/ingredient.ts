@@ -1,8 +1,6 @@
+import admin from "./admin";
+import customErrors from './customErrors'
 
-const err = {
-    status: 500,
-    error: ["Something went wrong, please check your internet connection!"]
-}
 interface ingTypes {
     name: string,
     serving_size: number,
@@ -16,7 +14,7 @@ interface ingTypes {
 }
 export default {
     add: async (data: ingTypes) => {
-        console.log(process.env.TOKEN);
+        console.log(process.env.TOKEN, admin.token);
         try {
             const res = await fetch(`${process.env.URI}/api/v1/console/ingredients`, {
                 method: "POST",
@@ -25,16 +23,17 @@ export default {
                 credentials: "same-origin",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${process.env.TOKEN}`
+                    "Authorization": `Bearer ${admin.token}`
 
                 },
                 body: JSON.stringify(data),
             });
             console.log(res);
-            if (!res.ok) return err;
+            if (res.status === 422) return customErrors.invalidData;
+            if (res.status === 401) return customErrors.unauthorized;
             return res.json();
         } catch {
-            return err;
+            return customErrors.general;
         }
     },
     update: async (id: string, data: ingTypes) => {
@@ -46,15 +45,16 @@ export default {
                 credentials: "same-origin",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${process.env.TOKEN}`
+                    "Authorization": `Bearer ${admin.token}`
                 },
                 body: JSON.stringify(data),
             });
             console.log(res);
-            if (!res.ok) return err;
+            if (res.status === 422) return customErrors.invalidData;
+            if (res.status === 401) return customErrors.unauthorized;
             return res.json();
         } catch {
-            return err;
+            return customErrors.general;
         }
     },
     get: async (id: string) => {
@@ -66,14 +66,15 @@ export default {
                 credentials: "same-origin",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${process.env.TOKEN}`
+                    "Authorization": `Bearer ${admin.token}`
                 }
             });
             console.log(res);
-            if (!res.ok) return err;
+            if (res.status === 422) return customErrors.invalidData;
+            if (res.status === 401) return customErrors.unauthorized;
             return res.json();
         } catch {
-            return err;
+            return customErrors.general;
         }
     }
 }
