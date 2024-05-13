@@ -17,14 +17,12 @@ interface errorMessages {
 interface ingTypes {
   id: string,
   name: string,
-  serving_size: number,
-  servings_count: number,
-  serving_size_unit: string,
-  servings_count_unit: string,
   calories: number,
   carbs: number,
   proteins: number,
   fats: number,
+  type: string,
+  ingredients: string[],
 }
 function page() {
   const name = useRef<any>();
@@ -32,6 +30,7 @@ function page() {
   const carbs = useRef<any>();
   const proteins = useRef<any>();
   const fats = useRef<any>();
+  const type = useRef<any>();
   const [messages, setMessages] = useState<errorMessages[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
@@ -67,33 +66,35 @@ function page() {
   }
   const handleClick = async (e: any) => {
     e.preventDefault();
-    // setIsLoading(true);
-    // const data = {
-    //   name: name.current.value,
-    //   serving_size: serving_size.current.value,
-    //   serving_size_unit: serving_size_unit.current.value,
-    //   servings_count: servings_count.current.value,
-    //   servings_count_unit: servings_count_unit.current.value,
-    //   calories: calories.current.value,
-    //   carbs: carbs.current.value,
-    //   proteins: proteins.current.value,
-    //   fats: fats.current.value,
-    // }
-    // const res = await ingredient.add(params.id, data);
-    // console.log(res);
-    // setIsLoading(false);
+    setIsLoading(true);
+    const ings: string[] = []
+    addedIngredients.map(ing => {
+      ings.push(ing.id);
+    })
+    const data = {
+      name: name.current.value,
+      calories: calories.current.value,
+      carbs: carbs.current.value,
+      proteins: proteins.current.value,
+      fats: fats.current.value,
+      type: type.current.value,
+      ingredients: ings,
+    }
+    const res = await meal.add(data);
+    console.log(data);
+    console.log(res);
+    setIsLoading(false);
 
-    // if (res.status === 200) {
-    //   setMessages([{ message: "The Meal is Added Successfully!" }])
-    //   setSuccess(true);
-    //   return;
-    // }
-    // setSuccess(false);
-
-    // res.error.map((err: any) => (
-    //   setMessages([{ message: err }])
-    // ))
-    // setIsLoading(false);
+    if (res.status === 201) {
+      setMessages([{ message: "The Meal is Added Successfully!" }])
+      setSuccess(true);
+      return;
+    }
+    setSuccess(false);
+    res.error.map((err: any) => (
+      setMessages([{ message: err }])
+    ))
+    setIsLoading(false);
   }
   return (
     <>
@@ -108,6 +109,16 @@ function page() {
               <ErrorWrapper type={success ? "success" : "failed"}>{msg.message}</ErrorWrapper>
             ))}
             <input type="text" ref={name} placeholder='Name' className={styles.ingredient__form__input} />
+            <input type="number" ref={calories} placeholder='Calories' className={styles.ingredient__form__input} />
+            <input type="number" ref={carbs} placeholder='Carbs' className={styles.ingredient__form__input} />
+            <input type="number" ref={proteins} placeholder='Proteins' className={styles.ingredient__form__input} />
+            <input type="number" ref={fats} placeholder='Fats' className={styles.ingredient__form__input} />
+            <select ref={type} className={styles.ingredient__form__input}>
+              <option value="lunch">Lunch</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="snacks">Snacks</option>
+              <option value="dinner">Dinner</option>
+            </select>
             <div className={styles.meals__form__ingredients}>
               <h4 className={styles.meals__form__ingredients__title}>Ingredients:</h4>
               <ul className={styles.meals__form__ingredients__list}>
