@@ -132,6 +132,7 @@ function page() {
     const res = await exercise.add(data);
     console.log(data);
     console.log(res);
+    setIsLoading(false);
 
     if (res.status === 200) {
       setMessages([{ message: "The Exercise is Added Successfully!" }])
@@ -142,7 +143,6 @@ function page() {
     res.error.map((err: any) => (
       setMessages([{ message: err }])
     ))
-    setIsLoading(false);
   }
   return (
     <>
