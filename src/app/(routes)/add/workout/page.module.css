@@ -275,6 +275,9 @@
                 .displayedWeeks__week__days__day__title {
                     font-size: 1.7rem;
                     margin: 0.5rem 0;
+                    display: flex;
+                    justify-content: space-between;
+
                 }
 
                 .displayedWeeks__week__days__day__exercises {
