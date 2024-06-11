@@ -1,7 +1,7 @@
 import admin from "./admin";
 import customErrors from './customErrors'
 
-interface ingTypes {
+interface mealType {
     name: string,
     calories: number,
     carbs: number,
@@ -11,7 +11,7 @@ interface ingTypes {
     ingredients: string[]
 }
 export default {
-    add: async (data: ingTypes) => {
+    add: async (data: mealType) => {
         console.log(process.env.TOKEN, admin.token);
         try {
             const res = await fetch(`${process.env.URI}/api/v1/console/meals`, {
@@ -35,7 +35,7 @@ export default {
             return customErrors.general;
         }
     },
-    update: async (id: string, data: ingTypes) => {
+    update: async (id: string, data: mealType) => {
         try {
             const res = await fetch(`${process.env.URI}/api/v1/console/meals/${id}`, {
                 method: "PATCH",
@@ -81,7 +81,7 @@ export default {
     },
     getAll: async () => {
         try {
-            const res = await fetch(`${process.env.URI}/api/v1/console/ingredients`, {
+            const res = await fetch(`${process.env.URI}/api/v1/console/meals`, {
                 method: "GET",
                 mode: "cors",
                 cache: "no-cache",
